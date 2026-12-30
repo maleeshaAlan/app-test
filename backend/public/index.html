@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f1eff9">
+<title>StudentHub — Student workspace</title>
+<link rel="stylesheet" href="/styles.css"><script defer src="/main.js"></script>
+</head>
+<body>
+<main class="auth-shell" id="auth-view">
+  <section class="auth-art" aria-hidden="true">
+    <div class="art-orbit"></div><div class="art-orbit second"></div>
+    <div class="floating-card"><div class="art-head"><span class="avatar">SH</span><span>Student directory</span></div><div class="art-row"><i></i><span></span><b></b></div><div class="art-row"><i></i><span></span><b></b></div><div class="art-row"><i></i><span></span><b></b></div><div class="art-stat">Your records. One workspace.</div></div>
+    <h1>Keep your classroom<br>organized.</h1>
+    <p>Manage student records from your phone or browser.</p>
+  </section>
+  <section class="auth-panel">
+    <div class="brand"><span class="brand-icon">SH</span> StudentHub</div>
+    <h1 id="auth-title">Welcome back</h1>
+    <p class="sub" id="auth-sub">Sign in to your student workspace.</p>
+    <div id="google-option" hidden>
+      <button type="button" id="google-signin" class="google-button wide"><svg class="g-mark" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.57c2.09-1.92 3.27-4.75 3.27-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.76c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.11a6.6 6.6 0 0 1 0-4.22V7.05H2.18a11 11 0 0 0 0 9.9l3.66-2.84z"/><path fill="#EA4335" d="M12 5.36c1.62 0 3.06.56 4.2 1.64l3.15-3.15A10.56 10.56 0 0 0 12 1a11 11 0 0 0-9.82 6.05l3.66 2.84C6.71 7.29 9.14 5.36 12 5.36z"/></svg>Continue with Google</button>
+      <div class="or">or use email</div>
+    </div>
+    <form id="auth-form">
+      <label id="name-label" hidden>Full name<input id="auth-name" maxlength="100" autocomplete="name" placeholder="Your name"></label>
+      <label>Email address<input id="auth-email" type="email" autocomplete="email" required maxlength="150" placeholder="you@example.com"></label>
+      <label>Password<input id="auth-password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Your password"></label>
+      <p id="password-hint" class="hint" hidden>Use at least 10 characters.</p>
+      <p class="error" id="auth-error" role="alert"></p>
+      <button class="primary wide" id="auth-submit">Sign in</button>
+    </form>
+    <p class="switch"><span id="switch-label">New to StudentHub?</span> <button type="button" class="link" id="switch-mode">Create an account</button></p>
+  </section>
+</main>
+<section id="dashboard" class="workspace" hidden>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">SH</span> StudentHub</div>
+    <div class="nav-item current"><span class="nav-symbol">▤</span> Students</div>
+    <p class="side-note">Your records are private to your account and available on your connected devices.</p>
+    <div class="sidebar-bottom"><span class="avatar" id="user-avatar">U</span><div class="user"><b id="user-name"></b><small id="user-email"></small></div></div>
+    <button id="logout" class="secondary wide">Sign out</button>
+  </aside>
+  <main class="content">
+    <div class="topbar"><div><p class="eyebrow">WORKSPACE</p><h1>Student directory</h1><p class="sub">Manage your student records.</p></div><button class="primary" id="add">＋ Add student</button></div>
+    <div class="overview">
+      <div class="stat total-card"><p>Total students</p><strong id="total">—</strong><span>In your account</span></div>
+      <div class="stat connection-card"><p>Cloud connection</p><strong id="connection"><span class="status-dot"></span> Connecting</strong><span id="last-sync">Waiting for records</span></div>
+    </div>
+    <section class="records">
+      <header class="record-header"><div><h2>All students</h2><p id="count" class="sub">Student records</p></div><div class="toolbar"><label class="search"><span>⌕</span><input id="search" aria-label="Search students" placeholder="Search by name or ID"></label><button id="refresh" class="secondary">↻ Refresh</button></div></header>
+      <p class="error" id="dashboard-error" role="alert"></p>
+      <div id="records-list"></div>
+    </section>
+    <footer>StudentHub · Changes are stored in MongoDB. Refresh to see updates from another device.</footer>
+  </main>
+</section>
+<dialog id="editor"><form id="student-form"><div class="dialog-title"><h2 id="editor-title">Add student</h2><button type="button" id="close-editor" class="secondary">✕</button></div><label>Student ID<input id="student-id" pattern="[A-Za-z0-9_\-]{1,30}" placeholder="IT001" required></label><label>Full name<input id="student-name" maxlength="100" required></label><label>Email<input id="student-email" type="email" maxlength="150" required></label><div class="two"><label>Course<input id="student-course" maxlength="100" required></label><label>Age<input id="student-age" type="number" min="1" max="120" step="1" required></label></div><p id="editor-error" class="error" role="alert"></p><button id="save-student" class="primary wide">Save student</button></form></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

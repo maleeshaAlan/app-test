@@ -1,14 +1,20 @@
 {
   "name": "studenthub-api",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "private": true,
-  "description": "Student CRUD REST API for Android and future web clients",
+  "description": "StudentHub Android + web with account-scoped CRUD",
   "main": "index.js",
-  "engines": { "node": "22.x" },
-  "scripts": { "start": "node local.js", "test": "node --test" },
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "start": "node local.js",
+    "test": "node --test"
+  },
   "dependencies": {
     "dotenv": "^16.6.1",
     "express": "^5.1.0",
+    "jsonwebtoken": "9.0.3",
     "mongodb": "^6.21.0"
   }
 }
